@@ -358,3 +358,46 @@ sellbird trulyinbox [connect|other]  # Warmup service: connect TrulyInbox, or re
 - **Codex calls fail** (`brain.provider: codex`): the log line says why — `codex login` with ChatGPT (also when the login "has expired or is due for renewal": Sellbird never renews it), install the supported Codex version (`sellbird status --check` shows what's wrong without a model call; while Codex is unusable Sellbird pauses whole cycles on purpose), pick a `brain.model` without code mode, or remove whatever Codex config layer is forcing tools/hooks/MCP back on. Never weaken Sellbird's isolation checks to get past it.
 - **Instantly API 401**: Wrong API key or needs the Growth plan for API access
 - **Google search rate limiting**: Sellbird automatically falls back to DuckDuckGo and Bing. For reliable search, add a Serper API key ($5/mo).
+<!-- homelab-agent-workflow:begin -->
+## Local and frontier implementation workflow
+
+Use this workflow in Claude Code, Codex, Qwen Code, Pi and other supported
+cluster clients. Existing user instructions, approvals, trust boundaries,
+secret controls and the Definition of Done still apply. A model's answer
+never grants permission, credentials, tools, tenant access or native authority.
+
+1. Define the outcome, scope, protected paths and observable acceptance checks.
+   Select the strongest **qualified standard local route** for this task from
+   the canonical registry and runtime qualification evidence. Consider task
+   quality, qualification freshness, current load, measured RAM headroom and
+   competing work on the regular s1/p1 services. Do not select a model from its
+   name, advertised size or availability alone, or invent a route or model ID.
+2. Let that local route prepare the plan and risks. The current subscription
+   frontier CLI validates the plan and boundaries before implementation starts.
+   Claude and Codex use their signed-in subscription CLI sessions; no provider
+   API key, raw provider API or metered cloud alias is a fallback.
+3. Give local implementation one bounded step at a time, with an explicit
+   deadline, retry budget, allowed files, revision and expected tests. The
+   runtime selects operational limits; these instructions invent no numeric
+   SLO. Never let a local attempt expand its own authority or silently continue
+   after a failed tool, test, deadline or quality check.
+4. At each checkpoint, the frontier reviewer inspects the **actual diff and
+   test results** against the recorded revision. A local summary or successful
+   process exit is insufficient. Replan or repair before the next step when
+   evidence fails. Final review is independent and binds to the exact HEAD;
+   follow the repository's applicable merge and deployment gates.
+5. If a local route is unknown, stale, unavailable, slow or inadequate, stop
+   that attempt at its bounded limit. Write a durable handoff with goal,
+   revision, changed files, test evidence, remaining work and fallback reason.
+   Transfer to the current subscription frontier only through the authorized
+   runtime, or report the block. Never silently switch to an uncensored lane,
+   a different model, an API-key cloud service or another identity. Explicit
+   user-selected profiles remain explicit; no fallback creates that opt-in.
+
+On reconnect, inspect the verified existing session and its durable checkpoint;
+never start a duplicate implementation or lose pending work because a client
+reconnected. Keep failures and handoffs visible. Registry/runtime enforcement
+and native client loading need separate live evidence: copied rules or a model
+name are not proof. Claim improvements only from measurements, not a promised
+speed multiplier.
+<!-- homelab-agent-workflow:end -->
